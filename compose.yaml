@@ -1,0 +1,31 @@
+services:
+  deepface:
+    # image: serengil/deepface:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    ports:
+      - "5100:5000"
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all # Makes all GPUs visible to the container
+      - NVIDIA_DRIVER_CAPABILITIES=all # Exposes all driver capabilities
+    volumes:
+      - /dev/dri/:/dev/dri/
+      - ./deepface_data:/root/.deepface/
+    networks:
+      backend:
+        ipv4_address: 192.168.20.3
+networks:
+  backend:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 192.168.20.0/24
+          gateway: 192.168.20.1

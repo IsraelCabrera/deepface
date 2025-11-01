@@ -1,13 +1,27 @@
 # base image
-FROM python:3.8.12
-LABEL org.opencontainers.image.source https://github.com/serengil/deepface
+# FROM python:3.8.12
+
+FROM ubuntu:20.04
+
+LABEL org.opencontainers.image.source=https://github.com/serengil/deepface
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN apt-get update && \
+    apt-get install -y software-properties-common && \
+    add-apt-repository ppa:deadsnakes/ppa -y && \
+    apt-get update && \
+    apt-get install -y python3.8 python3.8-dev python3.8-venv python3-pip && \
+    rm -rf /var/lib/apt/lists/*
+
+# Set python3.8 as the default python
+RUN update-alternatives --install /usr/bin/python3 python3 /usr/bin/python3.8 1
+
 
 # -----------------------------------
 # create required folder
 RUN mkdir -p /app && chown -R 1001:0 /app
 RUN mkdir /app/deepface
-
-
 
 # -----------------------------------
 # switch to application directory
@@ -21,6 +35,16 @@ RUN apt-get update && apt-get install -y \
     libsm6 \
     libxext6 \
     libhdf5-dev \
+    wget \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN wget https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2004/x86_64/cuda-ubuntu2004.pin \
+    && mv cuda-ubuntu2004.pin /etc/apt/preferences.d/cuda-repository-pin-600 \
+    && wget http://developer.download.nvidia.com/compute/cuda/11.0.2/local_installers/cuda-repo-ubuntu2004-11-0-local_11.0.2-450.51.05-1_amd64.deb \
+    && dpkg -i cuda-repo-ubuntu2004-11-0-local_11.0.2-450.51.05-1_amd64.deb \
+    && apt-key add /var/cuda-repo-ubuntu2004-11-0-local/7fa2af80.pub \
+    && apt-get update \
+    && apt-get -y install cuda \
     && rm -rf /var/lib/apt/lists/*
 
 # -----------------------------------
