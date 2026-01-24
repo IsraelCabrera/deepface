@@ -4,7 +4,7 @@ from typing import List, Any
 from enum import Enum
 
 # 3rd party dependencies
-import numpy as np
+from numpy.typing import NDArray
 
 # project dependencies
 from deepface.models.Detector import Detector, FacialAreaRegion
@@ -19,43 +19,43 @@ class YoloModel(Enum):
     V8N = ("yolov8n-face.pt", "https://drive.google.com/uc?id=1qcr9DbgsX3ryrz2uU8w4Xm3cOrRywXqb")
     V8M = (
         "yolov8m-face.pt",
-        "https://github.com/YapaLab/yolo-face/releases/download/v0.0.0/yolov8m-face.pt",
+        "https://github.com/YapaLab/yolo-face/releases/download/1.0.0/yolov8m-face.pt",
     )
     V8L = (
         "yolov8l-face.pt",
-        "https://github.com/YapaLab/yolo-face/releases/download/v0.0.0/yolov8l-face.pt",
+        "https://github.com/YapaLab/yolo-face/releases/download/1.0.0/yolov8l-face.pt",
     )
     V11N = (
         "yolov11n-face.pt",
-        "https://github.com/akanametov/yolo-face/releases/download/v0.0.0/yolov11n-face.pt",
+        "https://github.com/akanametov/yolo-face/releases/download/1.0.0/yolov11n-face.pt",
     )
     V11S = (
         "yolov11s-face.pt",
-        "https://github.com/akanametov/yolo-face/releases/download/v0.0.0/yolov11s-face.pt",
+        "https://github.com/akanametov/yolo-face/releases/download/1.0.0/yolov11s-face.pt",
     )
     V11M = (
         "yolov11m-face.pt",
-        "https://github.com/akanametov/yolo-face/releases/download/v0.0.0/yolov11m-face.pt",
+        "https://github.com/akanametov/yolo-face/releases/download/1.0.0/yolov11m-face.pt",
     )
     V11L = (
         "yolov11l-face.pt",
-        "https://github.com/YapaLab/yolo-face/releases/download/v0.0.0/yolov11l-face.pt",
+        "https://github.com/YapaLab/yolo-face/releases/download/1.0.0/yolov11l-face.pt",
     )
     V12N = (
         "yolov12n-face.pt",
-        "https://github.com/YapaLab/yolo-face/releases/download/v0.0.0/yolov12n-face.pt",
+        "https://github.com/YapaLab/yolo-face/releases/download/1.0.0/yolov12n-face.pt",
     )
     V12S = (
         "yolov12s-face.pt",
-        "https://github.com/YapaLab/yolo-face/releases/download/v0.0.0/yolov12s-face.pt",
+        "https://github.com/YapaLab/yolo-face/releases/download/1.0.0/yolov12s-face.pt",
     )
     V12M = (
         "yolov12m-face.pt",
-        "https://github.com/YapaLab/yolo-face/releases/download/v0.0.0/yolov12m-face.pt",
+        "https://github.com/YapaLab/yolo-face/releases/download/1.0.0/yolov12m-face.pt",
     )
     V12L = (
         "yolov12l-face.pt",
-        "https://github.com/YapaLab/yolo-face/releases/download/v0.0.0/yolov12l-face.pt",
+        "https://github.com/YapaLab/yolo-face/releases/download/1.0.0/yolov12l-face.pt",
     )
 
     def __init__(self, file_name: str, url: str):
@@ -100,7 +100,7 @@ class YoloDetectorClient(Detector):
         # Return face_detector
         return YOLO(weight_file)
 
-    def detect_faces(self, img: np.ndarray) -> List[FacialAreaRegion]:
+    def detect_faces(self, img: NDArray[Any]) -> List[FacialAreaRegion]:
         """
         Detect and align face with yolo
 
@@ -161,55 +161,55 @@ class YoloDetectorClient(Detector):
 
 
 class YoloDetectorClientV8n(YoloDetectorClient):
-    def __init__(self):
+    def __init__(self) -> None:
         super().__init__(YoloModel.V8N)
 
 
 class YoloDetectorClientV8m(YoloDetectorClient):
-    def __init__(self):
+    def __init__(self) -> None:
         super().__init__(YoloModel.V8M)
 
 
 class YoloDetectorClientV8l(YoloDetectorClient):
-    def __init__(self):
+    def __init__(self) -> None:
         super().__init__(YoloModel.V8L)
 
 
 class YoloDetectorClientV11n(YoloDetectorClient):
-    def __init__(self):
+    def __init__(self) -> None:
         super().__init__(YoloModel.V11N)
 
 
 class YoloDetectorClientV11s(YoloDetectorClient):
-    def __init__(self):
+    def __init__(self) -> None:
         super().__init__(YoloModel.V11S)
 
 
 class YoloDetectorClientV11m(YoloDetectorClient):
-    def __init__(self):
+    def __init__(self) -> None:
         super().__init__(YoloModel.V11M)
 
 
 class YoloDetectorClientV11l(YoloDetectorClient):
-    def __init__(self):
+    def __init__(self) -> None:
         super().__init__(YoloModel.V11L)
 
 
 class YoloDetectorClientV12n(YoloDetectorClient):
-    def __init__(self):
+    def __init__(self) -> None:
         super().__init__(YoloModel.V12N)
 
 
 class YoloDetectorClientV12s(YoloDetectorClient):
-    def __init__(self):
+    def __init__(self) -> None:
         super().__init__(YoloModel.V12S)
 
 
 class YoloDetectorClientV12m(YoloDetectorClient):
-    def __init__(self):
+    def __init__(self) -> None:
         super().__init__(YoloModel.V12M)
 
 
 class YoloDetectorClientV12l(YoloDetectorClient):
-    def __init__(self):
+    def __init__(self) -> None:
         super().__init__(YoloModel.V12L)
