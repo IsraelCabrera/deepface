@@ -1,0 +1,26 @@
+numpy
+pandas
+Pillow
+opencv-python
+tensorflow
+keras
+requests
+gdown
+tqdm
+Flask
+Werkzeug
+flask_cors
+mtcnn
+retina-face
+fire
+gunicorn
+lightphe
+lightdsa
+psycopg[binary]
+# pymongo
+faiss-cpu
+python-dotenv
+weaviate-client
+# neo4j
+# pgvector
+tf_keras
